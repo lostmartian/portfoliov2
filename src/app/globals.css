@@ -296,16 +296,29 @@ body {
   color: var(--fg);
 }
 
+/* Links in posts look like links: the page's colour (darkened enough for body-size text on
+   light, lightened on dark) with a soft underline that turns solid on hover. Nothing fades. */
 .post-body a {
-  color: var(--fg);
+  color: color-mix(in oklab, var(--tint-cool, var(--fg)) 60%, var(--fg));
+  color: oklch(from var(--tint-cool, var(--fg)) min(l, 0.5) calc(c * 1.1) h);
   font-weight: 600;
-  text-decoration: none;
-  transition: opacity 0.2s;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  transition:
+    text-decoration-color 0.2s ease,
+    text-decoration-thickness 0.2s ease;
   overflow-wrap: anywhere;
 }
+[data-theme="dark"] .post-body a {
+  color: color-mix(in oklab, var(--tint-cool, var(--fg)) 62%, var(--fg));
+}
 
-.post-body a:hover {
-  opacity: 0.6;
+.post-body a:hover,
+.post-body a:focus-visible {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
 }
 
 .post-body ul,
@@ -606,60 +619,6 @@ body {
   .group\/hi:hover .wave {
     animation: none;
   }
-}
-
-/* A page header's colour hint: two soft blooms in its section's pair (see lib/palette.ts),
-   top right, masked away towards the bottom so the content below stays monochrome. */
-.tint {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-  background:
-    radial-gradient(38% 55% at 88% 0%, var(--tint-warm) 0%, transparent 70%),
-    radial-gradient(45% 70% at 72% 8%, var(--tint-cool) 0%, transparent 72%);
-  filter: blur(40px) saturate(1.15);
-  opacity: 0.42;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 90%);
-}
-[data-theme="dark"] .tint {
-  opacity: 0.28;
-}
-
-/* The same pair as one steady glow down the left side of the screen. It is fixed to the
-   viewport, so it stays put while the page scrolls under it, and it sits above the page with a
-   blend mode: multiply on light (tints the background, leaves dark text dark), screen on dark
-   (lights the background, leaves light text light). So it reads continuously from the header
-   to the footer, with no seams. */
-.tint-page {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  /* eased stops, so the glow melts away instead of ending on a visible edge */
-  background:
-    radial-gradient(
-      48% 75% at 0% 30%,
-      var(--tint-cool) 0%,
-      color-mix(in srgb, var(--tint-cool) 55%, transparent) 30%,
-      color-mix(in srgb, var(--tint-cool) 18%, transparent) 60%,
-      transparent 100%
-    ),
-    radial-gradient(
-      40% 60% at 0% 88%,
-      var(--tint-warm) 0%,
-      color-mix(in srgb, var(--tint-warm) 50%, transparent) 30%,
-      color-mix(in srgb, var(--tint-warm) 15%, transparent) 60%,
-      transparent 100%
-    );
-  filter: blur(50px);
-  mix-blend-mode: multiply;
-  opacity: 0.32;
-}
-[data-theme="dark"] .tint-page {
-  mix-blend-mode: screen;
-  opacity: 0.22;
 }
 
 /* The coloured half of a two-tone headline ("Trusted answers… Even when people disagree.").

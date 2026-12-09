@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PuneClock } from "@/components/PuneClock";
 import { SiteNav, type NavPath } from "@/components/SiteNav";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
-import { TintBackdrop, TintDot, TintGlow, tintVars } from "@/components/Tint";
+import { TintDot, tintVars } from "@/components/Tint";
 import { socials } from "@/lib/data";
 import { tintFor } from "@/lib/palette";
 
@@ -33,9 +33,7 @@ export function PageShell({
   // right under the content.
   return (
     <div className="relative isolate flex min-h-svh flex-col" style={tintVars(tint)}>
-      <TintBackdrop tint={tint} />
       <div className="graphite-fade relative isolate z-20">
-        <TintGlow tint={tint} />
         <header className={`${container} relative z-30 flex items-center justify-between py-6 text-sm`}>
           <Link href="/" className="font-medium tracking-tight">
             Sahil<span className="max-sm:hidden"> Gangurde</span>

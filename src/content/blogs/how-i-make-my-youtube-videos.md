@@ -10,12 +10,19 @@ description: "The setup behind Sahil Gangurde's YouTube videos: slides written a
 Every video on my [YouTube channel](https://www.youtube.com/@sahilgangurdetech) is rendered by a small pipeline I built. I write the video as code, a voice reads the script, and a headless browser records the animation frame by frame, timed to the voice. Here is the whole setup.
 
 ```mermaid
-flowchart LR
-  S[Script] --> P[Slides]
-  S --> V[Voice]
-  P --> R[Renderer]
-  V --> R
-  R --> F[1440p video]
+%%{init: {"flowchart": {"rankSpacing": 34, "nodeSpacing": 26, "padding": 10}}}%%
+flowchart TD
+  S["<b>Script</b><br/>one line per click, with word cues"]
+  S --> SL["<b>Slides</b><br/>React + SVG, animated with Motion"]
+  S --> EL["<b>ElevenLabs</b><br/>voice + when each character is said"]
+  EL -->|cue times| SL
+  SL --> CK["<b>Checks</b><br/>overlaps, off-screen, still picture"]
+  CK -.->|fix| SL
+  CK --> RN["<b>Renderer</b><br/>Chrome on a fake clock, ~80 clips in parallel"]
+  RN --> FF["<b>FFmpeg</b><br/>frames to 1440p video"]
+  EL --> MX["<b>Mix</b><br/>voice over quiet music"]
+  FF --> OUT(["<b>Final video</b> with captions and chapters"])
+  MX --> OUT
 ```
 
 ## Write the video as code

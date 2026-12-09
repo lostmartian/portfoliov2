@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { CtaCard } from "@/components/CtaCard";
-import { TintBackdrop, TintDot, TintGlow, tintVars } from "@/components/Tint";
+import { TintDot, tintVars } from "@/components/Tint";
 import { type Tint, palette } from "@/lib/palette";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { Icon, IconBadge } from "@/components/case-study/Icon";
@@ -35,7 +35,6 @@ export function CaseStudyFrame({
 }) {
   return (
     <div className="relative isolate" style={tintVars(tint)}>
-      <TintBackdrop tint={tint} />
       <ReadingProgress />
       {hero}
       <MobileToc items={sections} />
@@ -106,7 +105,6 @@ export function CaseStudyHero({
   return (
     <>
       <header className="graphite-fade relative isolate flex h-svh flex-col">
-        <TintGlow tint={tint} />
         <nav className={`${container} relative z-10 flex w-full shrink-0 items-center justify-between py-6 text-sm`}>
           <Link href="/" className="font-medium tracking-tight">
             Sahil Gangurde

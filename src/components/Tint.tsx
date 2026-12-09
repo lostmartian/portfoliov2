@@ -1,13 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Tint } from "@/lib/palette";
 
-/** A soft colour glow in the top-right corner of a page header, fading out well before the
- *  content. Goes inside a `relative isolate` header; see .tint in globals.css. */
-export function TintGlow({ tint }: { tint?: Tint }) {
-  if (!tint) return null;
-  return <span aria-hidden className="tint" style={{ "--tint-cool": tint.cool, "--tint-warm": tint.warm } as CSSProperties} />;
-}
-
 /** A small dot in the page's colour, set before its label. */
 export function TintDot({ tint }: { tint?: Tint }) {
   if (!tint) return null;
@@ -20,14 +13,7 @@ export function TintDot({ tint }: { tint?: Tint }) {
   );
 }
 
-/** One steady glow in the page's colours down the left side of the screen, fixed while the page
- *  scrolls. Goes inside the page wrapper; see .tint-page in globals.css. */
-export function TintBackdrop({ tint }: { tint?: Tint }) {
-  if (!tint) return null;
-  return <span aria-hidden className="tint-page" style={{ "--tint-cool": tint.cool, "--tint-warm": tint.warm } as CSSProperties} />;
-}
-
-/** The page's colour pair as CSS variables, for its wrapper: used by .accent-text and the glows. */
+/** The page's colour pair as CSS variables, for its wrapper: used by .accent-text and links in posts. */
 export const tintVars = (tint?: Tint) =>
   (tint ? { "--tint-cool": tint.cool, "--tint-warm": tint.warm } : {}) as CSSProperties;
 

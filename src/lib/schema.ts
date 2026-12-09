@@ -107,7 +107,7 @@ export const siteGraph = {
       name: NAME,
       url: YOUTUBE,
       sameAs: sameAs.filter((u) => u.includes("youtube.com")),
-      description: "Technical breakdowns of how AI systems work, from the GPU up: attention, KV caching, RoPE, retrieval and more.",
+      description: "Software systems, taken apart: how neural networks learn, how login and OAuth work, and security and AI stories read closely, all as hand-built animated diagrams.",
       author: { "@id": ids.person },
     },
   ],

@@ -826,3 +826,14 @@ body {
     animation: none;
   }
 }
+
+/* Short looping clips in posts (<video-clip> in Markdown) and the still images beside them. */
+.post-body .post-clip video,
+.post-body .post-still img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 0 1px var(--line), 0 18px 40px -24px rgb(var(--shadow) / 0.4);
+  background: #0b0b0e;
+}

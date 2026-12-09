@@ -17,7 +17,7 @@ import { slugify } from "@/lib/slug";
 // Interactive figures for writeups, loaded only on the pages that use them.
 const NeuralDemo = dynamic(() => import("@/components/writeups/NonLinearity"));
 
-const CUSTOM = new Set(["audio-comparison", "nn-demo"]);
+const CUSTOM = new Set(["audio-comparison", "nn-demo", "video-clip"]);
 
 type HastNode = { type: string; value?: string; tagName?: string; properties?: Record<string, unknown>; children?: HastNode[] };
 
@@ -72,6 +72,23 @@ const components = {
         a={{ src: p.original, title: p.originaltitle ?? "Original", desc: p.originaldesc ?? "" }}
         b={{ src: p.compressed, title: p.compressedtitle ?? "Compressed", desc: p.compresseddesc ?? "" }}
       />
+    );
+  },
+  // A short, silent, looping clip: <video-clip src="..." poster="..." caption="..."></video-clip>.
+  // Written as raw HTML because React leaves out the `muted` attribute when it pre-renders,
+  // and browsers only autoplay muted video.
+  "video-clip"({ node }: { node?: HastNode }) {
+    const p = (node?.properties ?? {}) as Record<string, string>;
+    const esc = (v = "") => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    return (
+      <figure className="post-clip">
+        <div
+          dangerouslySetInnerHTML={{
+            __html: `<video src="${esc(p.src)}" poster="${esc(p.poster)}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(p.caption)}"></video>`,
+          }}
+        />
+        {p.caption && <figcaption>{p.caption}</figcaption>}
+      </figure>
     );
   },
 } as Components;

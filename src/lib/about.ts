@@ -67,7 +67,7 @@ export const now = {
       text: "AgentDiff, which catches agents that loop, waste tokens or cost more after a prompt or model change, even when the final answer still looks fine.",
     },
     { label: "Working on", text: "The AI layer for AYUVA, and SEBI-compliant fintech systems." },
-    { label: "Recording", text: "Next on YouTube: FlashAttention, KV caching and systems-level LLM optimisation." },
+    { label: "Recording", text: "Visual explainers on YouTube: how neural networks learn, how login and OAuth work, and security stories." },
     { label: "Reading", text: "Attention Is All You Need, and the Amazon Aurora paper on cloud-native databases." },
   ],
 };

@@ -13,9 +13,9 @@ import { duration, isoDuration, series, thumb, videos, watch } from "@/lib/video
 export const metadata: Metadata = pageMeta({
   title: "Videos",
   description:
-    "Technical breakdowns by Sahil Gangurde on YouTube: how AI runs from the GPU up (attention, FlashAttention, KV cache, RoPE, MLA), how login and OAuth work (passwords, sessions, JWTs, refresh tokens), how Indian fintech works (UPI, IPO allotment), retrieval and search from scratch, and system design.",
+    "Technical breakdowns by Sahil Gangurde on YouTube, drawn as moving diagrams: how neural networks learn (gradients, backprop, mixture of experts, attention), how login works (passwords, sessions, JWTs, OAuth, OpenID Connect), and security and AI stories read closely.",
   path: "/videos",
-  keywords: ["Sahil Gangurde YouTube", "LLM internals", "FlashAttention explained", "GPU internals", "OAuth explained", "JWT explained", "authentication vs authorization", "UPI explained", "IPO allotment explained", "KV cache explained", "attention explained", "RoPE", "retrieval", "information retrieval", "system design"],
+  keywords: ["Sahil Gangurde YouTube", "gradient explained", "backpropagation explained", "chain rule explained", "mixture of experts explained", "attention explained", "OAuth explained", "OpenID Connect explained", "JWT explained", "Sign in with Google explained", "authentication vs authorization", "honeytokens", "post-quantum cryptography"],
 });
 
 const date = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -60,7 +60,7 @@ export default function VideosPage() {
       eyebrow="Videos"
       title={
         <>
-          How AI systems actually work. <span className="accent-text">From the GPU up.</span>
+          How software actually works. <span className="accent-text">Drawn, not hand-waved.</span>
         </>
       }
       intro={
@@ -69,7 +69,7 @@ export default function VideosPage() {
           <a href={YOUTUBE} className="font-semibold text-fg transition-opacity hover:opacity-60">
             YouTube
           </a>
-          : how AI runs on the GPU, how login and OAuth work, how India&apos;s payments and markets work, how search works from scratch, and how real systems are designed.
+          : how neural networks learn, how login and OAuth really work, and security and AI stories read closely. Every diagram is hand-built and animated in code.
         </p>
       }
     >

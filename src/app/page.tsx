@@ -6,7 +6,9 @@ import { ContactPill } from "@/components/ContactPill";
 import { CtaCard } from "@/components/CtaCard";
 import { palette } from "@/lib/palette";
 import { JsonLd } from "@/components/JsonLd";
+import { PastelIcon } from "@/components/PastelIcon";
 import { Row, SmartLink } from "@/components/Row";
+import { SantaHat } from "@/components/SantaHat";
 import { SiteNav } from "@/components/SiteNav";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { WorkBento } from "@/components/WorkBento";
@@ -82,6 +84,11 @@ export default function Home() {
 
         {/* Hello */}
         <section className={`${container} relative z-10 pb-12 pt-14 sm:pb-16 sm:pt-24`}>
+          {/* shown only from 25 December to 1 January; the words come from CSS (lib/season.ts) */}
+          <p className="season-greeting mb-4 items-center gap-2 text-[14px] font-medium text-muted">
+            <PastelIcon name="tree" size={30} className="play-sway" />
+            <span className="season-greeting-text" />
+          </p>
           <h1
             {...reveal(60)}
             className="group/hi max-w-[24ch] font-display text-[2.5rem] leading-[1.04] tracking-[-0.04em] sm:text-[3.5rem] lg:text-[4.25rem]"
@@ -117,13 +124,17 @@ export default function Home() {
         <Row name="About" note="Engineer, Pune">
           <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:gap-10">
             {hasPhoto && (
-              <Image
-                src={PHOTO}
-                alt="Sahil Gangurde"
-                width={320}
-                height={320}
-                className="h-28 w-28 shrink-0 rounded-2xl object-cover ring-1 ring-line sm:h-40 sm:w-40"
-              />
+              <div className="relative w-fit shrink-0">
+                <Image
+                  src={PHOTO}
+                  alt="Sahil Gangurde"
+                  width={320}
+                  height={320}
+                  className="h-28 w-28 rounded-2xl object-cover ring-1 ring-line sm:h-40 sm:w-40"
+                />
+                {/* in the winter season a little hat sits on the corner of the photo */}
+                <SantaHat className="absolute -left-5 -top-7 w-[3.25rem] -rotate-[24deg] sm:-left-8 sm:-top-11 sm:w-20" />
+              </div>
             )}
             <div className="min-w-0 max-w-[62ch]">
               <p className="text-[19px] leading-[1.55] text-fg sm:text-[21px]">{intro}</p>

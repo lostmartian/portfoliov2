@@ -11,6 +11,14 @@ export const series: { name: string; blurb: string; videos: Video[] }[] = [
     blurb: "How neural networks and language models actually work, from the maths up: gradients, backprop, attention and the tricks that make big models affordable.",
     videos: [
       {
+        id: "y6MhWGc6s4k",
+        title: "Seq2Seq Visually Explained: Every Piece of the 2014 Paper",
+        description:
+          "The 2014 paper that taught neural networks to translate: one LSTM reads a sentence into a single list of numbers, another writes the translation from it. Embeddings, the LSTM cell gate by gate, the loss, and why reversing the input helps.",
+        date: "2026-12-18T02:41:56-08:00",
+        seconds: 967,
+      },
+      {
         id: "vHPaPFkPqWE",
         title: "Why a 671B Model Only Uses 37B per Word",
         description:
@@ -20,7 +28,7 @@ export const series: { name: string; blurb: string; videos: Video[] }[] = [
       },
       {
         id: "aOox2vLSmww",
-        title: "What Is the Chain Rule? Backprop in One Picture",
+        title: "The Chain Rule, Finally Explained Visually",
         description:
           "The chain rule without the formula fog: rates multiply along a chain and add where paths meet, checked by nudging the input, then walked backwards through a real network. That walk is backpropagation.",
         date: "2026-11-30T11:33:35-08:00",
@@ -28,7 +36,7 @@ export const series: { name: string; blurb: string; videos: Video[] }[] = [
       },
       {
         id: "-I4HidtY7tQ",
-        title: "What Is a Gradient? Finally Explained Visually",
+        title: "The One Number That Teaches Neural Networks",
         description:
           "What a gradient actually means, built from one knob and a tiny nudge, then seen as a slope, a ball rolling downhill and a walk down a 3D loss bowl.",
         date: "2026-11-29T01:43:19-08:00",
@@ -45,7 +53,7 @@ export const series: { name: string; blurb: string; videos: Video[] }[] = [
       },
       {
         id: "kBvLpoYivDs",
-        title: "How Attention Actually Works: Math, GPU Memory, and Systems",
+        title: "Attention Architecture: Math, Memory, and System Design",
         description: "A first-principles breakdown of attention from \"Attention Is All You Need\": the linear algebra, GPU execution and real production bottlenecks.",
         date: "2026-10-06T07:57:16-07:00",
         seconds: 3220,

@@ -796,3 +796,204 @@ body {
   box-shadow: 0 0 0 1px var(--line), 0 18px 40px -24px rgb(var(--shadow) / 0.4);
   background: #0b0b0e;
 }
+
+/* Winter season: 25 December to 1 January, every year. The script in <head> (lib/season.ts)
+   sets data-season on <html>; everything here is keyed on it, so the rest of the year none of
+   it shows: a light snowfall, a string of lights along the top of the page, a greeting above
+   the homepage hello, snow settled on the top edge of the coloured cards, and a small hat on
+   the photo and on the closing card's rocket. */
+:root {
+  /* white snow would vanish on the light page, so there it is a soft winter blue */
+  --snow: #9db2d2;
+}
+:root[data-theme="dark"] {
+  --snow: #ffffff;
+}
+
+/* The snow falls BEHIND the page: behind every word, card, photo and button, and only shows in
+   the empty space between them. It sits on the lowest layer (z-index -1), so three things that
+   would otherwise paint over it step aside while the season is on: the body's own background
+   (html paints the same colour underneath), the hero's opaque fade, and the hero's lamp glow. */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--snow);
+}
+[data-season] body {
+  background: transparent;
+}
+/* the same soft fade as .graphite-fade, mixed from see-through tints instead of solid colours */
+[data-season] .graphite-fade {
+  --veil: 0 0 0;
+  background:
+    radial-gradient(80% 60% at 10% 0%, rgb(var(--veil) / 0.03) 0%, transparent 65%),
+    radial-gradient(60% 50% at 100% 0%, rgb(var(--veil) / 0.018) 0%, transparent 70%),
+    linear-gradient(180deg, rgb(var(--veil) / 0.016) 0%, transparent 100%);
+}
+[data-season][data-theme="dark"] .graphite-fade {
+  --veil: 255 255 255;
+}
+[data-season] .spotlight {
+  display: none;
+}
+.snow > i {
+  position: absolute;
+  top: 0;
+  left: var(--fl-left);
+  opacity: var(--fl-alpha);
+  animation: snow-fall var(--fl-fall) linear var(--fl-delay) infinite;
+  will-change: transform;
+}
+.snow > i > b {
+  display: block;
+  width: var(--fl-size);
+  height: var(--fl-size);
+  border-radius: 50%;
+  background: currentColor;
+  animation: snow-sway var(--fl-swing) ease-in-out infinite alternate;
+}
+.snow > i > svg {
+  display: block;
+  width: var(--fl-size);
+  height: var(--fl-size);
+  animation: snow-spin calc(var(--fl-swing) * 4) linear infinite;
+}
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, -24px, 0);
+  }
+  to {
+    transform: translate3d(var(--fl-drift), calc(100vh + 24px), 0);
+  }
+}
+@keyframes snow-sway {
+  from {
+    transform: translateX(calc(var(--fl-sway) * -1));
+  }
+  to {
+    transform: translateX(var(--fl-sway));
+  }
+}
+@keyframes snow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* fewer flakes on a phone */
+@media (max-width: 640px) {
+  .snow > i:nth-child(n + 15) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}
+@media print {
+  .snow {
+    display: none;
+  }
+}
+
+/* The greeting above "Hi, I'm Sahil": the words change with the day. */
+.season-greeting {
+  display: none;
+}
+[data-season] .season-greeting {
+  display: flex;
+}
+[data-season="christmas"] .season-greeting-text::after {
+  content: "Merry Christmas";
+}
+[data-season="holidays"] .season-greeting-text::after {
+  content: "Happy holidays";
+}
+[data-season="newyear"] .season-greeting-text::after {
+  /* the head script fills in the year */
+  content: "Happy New Year " var(--season-year, "");
+}
+.play-sway {
+  transform-origin: 50% 90%;
+  animation: play-sway 3.6s ease-in-out infinite alternate;
+}
+@keyframes play-sway {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play-sway {
+    animation: none;
+  }
+}
+
+/* Snow settled along the top edge of a coloured card (the work cards and the closing card). */
+[data-season] .snowcap::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 16px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='16' viewBox='0 0 160 16'%3E%3Cpath d='M0 0H160V8.5C152 8.500 150 13.500 142 13.500S134 7.500 124 7.500 114 15.500 104 15.500 96 8.500 84 8.500 74 12.500 64 12.500 56 6.500 44 6.500 34 11.500 24 11.500 10 8.500 0 8.500Z' fill='%230f172a' fill-opacity='.16'/%3E%3Cpath d='M0 0H160V7C152 7 150 12 142 12S134 6 124 6 114 14 104 14 96 7 84 7 74 11 64 11 56 5 44 5 34 10 24 10 10 7 0 7Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x top left / 160px 16px;
+}
+
+/* Anything that exists only for the season (the hats). */
+.season-only {
+  display: none;
+}
+[data-season] .season-only {
+  display: block;
+}
+
+/* A string of small lights along the very top of each page; it scrolls away with the page. */
+.lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 35;
+  display: flex;
+  justify-content: center;
+  height: 24px;
+  overflow: hidden;
+  pointer-events: none;
+  /* the wire and the bulb caps */
+  color: color-mix(in oklab, var(--fg) 26%, var(--ink));
+}
+.lights svg {
+  flex: none;
+  width: 68px;
+  height: 24px;
+}
+.lights ellipse {
+  fill: var(--bulb);
+  animation: lights-twinkle 2.6s ease-in-out var(--tw) infinite alternate;
+}
+[data-theme="dark"] .lights ellipse {
+  filter: drop-shadow(0 0 3px var(--bulb));
+}
+@keyframes lights-twinkle {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lights ellipse {
+    animation: none;
+  }
+}
+@media print {
+  .lights {
+    display: none;
+  }
+}

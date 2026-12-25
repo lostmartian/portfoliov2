@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { CopyEmail } from "@/components/CopyEmail";
 import { PastelIcon } from "@/components/PastelIcon";
+import { SantaHat } from "@/components/SantaHat";
 import { EMAIL } from "@/lib/data";
 import type { Tint } from "@/lib/palette";
 import { reveal } from "@/lib/reveal";
@@ -26,9 +27,13 @@ export function CtaCard({
 }) {
   const vars = { "--cool": tint.cool, "--warm": tint.warm, "--x": "85%", "--y": "15%" } as CSSProperties;
   return (
-    <section {...reveal()} className="relative isolate overflow-hidden rounded-[2rem] px-7 py-12 text-white sm:px-14 sm:py-16">
+    <section {...reveal()} className="snowcap relative isolate overflow-hidden rounded-[2rem] px-7 py-12 text-white sm:px-14 sm:py-16">
       <span aria-hidden style={vars} className="fade" />
-      <PastelIcon name="rocket" size={84} className="cta-float absolute right-6 top-6 hidden opacity-95 sm:block sm:right-12 sm:top-10" />
+      <span aria-hidden className="cta-float absolute right-6 top-6 hidden opacity-95 sm:block sm:right-12 sm:top-10">
+        <PastelIcon name="rocket" size={84} className="block" />
+        {/* the rocket wears a hat in the winter season */}
+        <SantaHat className="absolute left-[29px] -top-[10px] w-[30px] rotate-[10deg]" />
+      </span>
 
       <div className="relative">
         <p className="text-[13px] font-semibold text-white/80">Let&apos;s work together</p>

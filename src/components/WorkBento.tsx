@@ -42,7 +42,7 @@ export function WorkBento({ className = "" }: { className?: string }) {
           <li key={c.href} {...reveal(80 + i * 50)} className={layout[i]}>
             <Link
               href={c.href}
-              className={`group relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-2xl bg-card p-5 ring-1 ring-black/5 outline-none focus-visible:ring-white/60 dark:ring-white/10 sm:p-6 ${
+              className={`snowcap group relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-2xl bg-card p-5 ring-1 ring-black/5 outline-none focus-visible:ring-white/60 dark:ring-white/10 sm:p-6 ${
                 lead ? "min-h-[13rem]" : "min-h-[9rem] lg:min-h-[10.5rem]"
               }`}
             >

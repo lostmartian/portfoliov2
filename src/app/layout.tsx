@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
 import { Motion } from "@/components/Motion";
+import { SeasonLayer } from "@/components/SeasonLayer";
 import { siteGraph } from "@/lib/schema";
 import { HANDLE, META_DESCRIPTION, NAME, SITE_URL, TITLE, keywords } from "@/lib/site";
+import { seasonScript } from "@/lib/season";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -55,12 +57,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${geistMono.variable} antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: `${themeScript};${seasonScript}` }} />
         <JsonLd data={siteGraph} />
       </head>
       <body className="min-h-full overflow-x-hidden">
         {children}
         <Motion />
+        <SeasonLayer />
       </body>
     </html>
   );

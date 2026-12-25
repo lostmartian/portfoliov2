@@ -87,6 +87,20 @@ const icons = {
       <rect x="8" y="15" width="20" height="3.5" rx="1.75" fill="#9fe2bb" />
     </>
   ),
+  // Winter season: a little tree with snow on its branches and a star (green, yellow, coral)
+  tree: (
+    <>
+      <rect x="17.5" y="30.5" width="5" height="5.5" rx="1.4" fill="#e6c3a0" />
+      <path d="M20 17.5 31 31.5H9Z" fill="#7fd6a3" stroke="#7fd6a3" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M20 11.5 28.5 23.5h-17Z" fill="#9be0b8" stroke="#9be0b8" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M20 7 26 15.5H14Z" fill="#b8ebcb" stroke="#b8ebcb" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M14.6 15.6q2.7 2.2 5.4 0 2.7 2.2 5.4 0M12.4 23.6q3.8 2.4 7.6 0 3.8 2.4 7.6 0" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" />
+      <circle cx="15.5" cy="28" r="1.7" fill="#ffb7a4" />
+      <circle cx="24.5" cy="27.5" r="1.5" fill="#ffd96a" />
+      <circle cx="21.5" cy="20" r="1.4" fill="#ffb3d1" />
+      <path d="M20 1.2c.5 2.7 1 3.2 3.7 3.7-2.7.5-3.2 1-3.7 3.7-.5-2.7-1-3.2-3.7-3.7 2.7-.5 3.2-1 3.7-3.7Z" fill="#ffd96a" />
+    </>
+  ),
 } as const;
 
 export type PastelIconName = keyof typeof icons;
